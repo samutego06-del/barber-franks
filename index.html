@@ -17,7 +17,7 @@
   <meta property="og:description" content="Reserva tu corte con Frank en línea." />
   <meta property="og:image" content="logo.png" />
 
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="tailwind.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap" rel="stylesheet" />
@@ -137,7 +137,7 @@
 
         <div class="flex items-center justify-center gap-2 mt-2.5">
           <button type="button" data-accion="ir" data-paso="1" class="tactil px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-gray-300 hover:border-[#d4af37]/50">
-            <i class="fa-solid fa-scissors text-[#d4af37] mr-1"></i> Cortes desde $60
+            <i class="fa-solid fa-scissors text-[#d4af37] mr-1"></i> Cortes a $100
           </button>
           <button type="button" data-accion="ir" data-paso="2" class="tactil px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-gray-300 hover:border-[#d4af37]/50">
             <i class="fa-regular fa-clock text-[#d4af37] mr-1"></i> Ver turnos
@@ -201,7 +201,7 @@
       <div class="pt-4 space-y-2">
         <button type="button" id="btn-paso1-continuar" data-accion="ir" data-paso="2"
           class="btn-dorado w-full py-4 rounded-2xl text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl">
-          <span id="txt-btn-paso1">Continuar • $60</span><i class="fa-solid fa-arrow-right"></i>
+          <span id="txt-btn-paso1">Continuar • $100</span><i class="fa-solid fa-arrow-right"></i>
         </button>
       </div>
     </section>
@@ -291,12 +291,12 @@
         <div class="bg-[#13151b] border border-[#232732] rounded-2xl p-3.5 space-y-2 text-xs">
           <div class="flex justify-between gap-2"><span class="text-gray-400">Servicio</span><span id="rev-servicios" class="font-bold text-white text-right">Corte Normal</span></div>
           <div class="flex justify-between gap-2"><span class="text-gray-400">Duración</span><span id="rev-duracion" class="font-semibold text-gray-200">30 min</span></div>
-          <div class="flex justify-between gap-2 pt-2 border-t border-white/10"><span class="text-gray-400">Total a pagar</span><span id="rev-total" class="font-extrabold text-sm text-[#d4af37]">$60</span></div>
+          <div class="flex justify-between gap-2 pt-2 border-t border-white/10"><span class="text-gray-400">Total a pagar</span><span id="rev-total" class="font-extrabold text-sm text-[#d4af37]">$100</span></div>
         </div>
 
         <form id="form-confirmar" class="space-y-2.5" novalidate>
           <div id="banner-cliente-frecuente" class="hidden bg-[#d4af37]/10 border border-[#d4af37]/35 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-            <span class="text-[11px] text-[#f5d061] truncate"><i class="fa-solid fa-sparkles mr-1"></i>¿Reservar como <strong id="nombre-frecuente"></strong>?</span>
+            <span class="text-[11px] text-[#f5d061] truncate"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>¿Reservar como <strong id="nombre-frecuente"></strong>?</span>
             <button type="button" data-accion="autocompletar" class="tactil shrink-0 px-2.5 py-1 rounded-lg bg-[#d4af37] text-black text-[10px] font-extrabold">Usar datos</button>
           </div>
           <input type="text" id="inp-nombre" placeholder="Tu nombre completo *" aria-label="Tu nombre completo" autocomplete="name" maxlength="60" required
@@ -354,7 +354,7 @@
                   </div>
                   <button type="button" data-accion="voltear" aria-label="Ver código QR" class="w-10 h-10 shrink-0 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#d4af37] flex items-center justify-center text-sm tactil"><i class="fa-solid fa-qrcode"></i></button>
                 </div>
-                <p id="tk-detalle" class="text-xs text-gray-300 bg-black/40 rounded-xl px-3 py-2">Corte Normal • $60</p>
+                <p id="tk-detalle" class="text-xs text-gray-300 bg-black/40 rounded-xl px-3 py-2">Corte Normal • $100</p>
                 <a id="tk-link-maps" href="https://maps.app.goo.gl/RjzhMD5dBtWUByg9A" target="_blank" rel="noopener noreferrer"
                   class="flex items-center justify-between gap-2 text-[11px] text-gray-300 bg-white/[0.03] border border-white/10 rounded-xl px-3 py-2 hover:border-[#d4af37]/50 transition tactil">
                   <span class="truncate"><i class="fa-solid fa-location-dot text-[#d4af37] mr-1.5"></i><span id="tk-direccion">Barber Franks Barber Shop (Google Maps)</span></span>
@@ -484,7 +484,7 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="qrcode.js"></script>
   <script>
 (() => {
 'use strict';
@@ -505,11 +505,11 @@ const CONFIG = {
   diasDescanso: [],       // 0 = domingo ... 6 = sábado. Ejemplo: [0]
   metaLealtad: 5,
   servicios: [
-    { id: 'corte-normal', nombre: 'Corte Normal', desc: 'Corte clásico limpio a máquina o tijera', precio: 60, min: 30, tag: '' },
-    { id: 'desvanecidos', nombre: 'Desvanecidos', desc: 'Fade bajo, medio o alto con acabado pulido', precio: 70, min: 40, tag: '' },
-    { id: 'barba-corte', nombre: 'Delineado de Barba + Corte', desc: 'Corte completo + perfilado de barba', precio: 80, min: 45, tag: 'Favorito' },
-    { id: 'corte-navaja', nombre: 'Corte con Navaja', desc: 'Terminado fino a navaja y toalla', precio: 70, min: 40, tag: '' },
-    { id: 'cejas', nombre: 'Cejas', desc: 'Limpieza y perfilado natural', precio: 15, min: 15, tag: '' },
+    { id: 'corte-normal', nombre: 'Corte Normal', desc: 'Corte clásico limpio a máquina o tijera', precio: 100, min: 30, tag: '' },
+    { id: 'desvanecidos', nombre: 'Desvanecidos', desc: 'Fade bajo, medio o alto con acabado pulido', precio: 100, min: 40, tag: '' },
+    { id: 'barba-corte', nombre: 'Delineado de Barba + Corte', desc: 'Corte completo + perfilado de barba', precio: 100, min: 45, tag: 'Favorito' },
+    { id: 'corte-navaja', nombre: 'Corte con Navaja', desc: 'Terminado fino a navaja y toalla', precio: 100, min: 40, tag: '' },
+    { id: 'cejas', nombre: 'Cejas', desc: 'Limpieza y perfilado natural', precio: 100, min: 15, tag: '' },
     { id: 'reservacion', nombre: 'Reservación de Cita', desc: 'Atención prioritaria garantizada', precio: 100, min: 45, tag: 'VIP' }
   ],
   estilos: ['Low Fade', 'Mid Fade', 'High Fade', 'Tijera arriba', 'Barba definida', 'Diseño / Línea']
@@ -603,6 +603,7 @@ function libresDe(fecha, min) {
    ========================================================================= */
 const nube = {
   clave: null,
+  seq: 0,
   authAdmin: { currentUser: null },
   async api(op, datos = {}) {
     const r = await fetch('/api/agenda', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, clave: this.clave || undefined, ...datos }) });
@@ -617,8 +618,14 @@ const nube = {
     document.addEventListener('visibilitychange', () => { if (!document.hidden) this.sincronizar(); });
   },
   async sincronizar() {
+    const mi = ++this.seq;
     try {
       const r = await this.api('estado', { desde: sumarDias(ahora().fecha, -1), ids: this.ids() });
+      if (mi !== this.seq) return;   // llegó antes una respuesta más nueva
+      if (this.clave && !r.admin) {
+        this.clave = null; this.authAdmin.currentUser = null; estado.agenda = [];
+        if (estado.paso === 5) { notificar('Sesión de Frank cerrada. Entra de nuevo.', 'err'); irAPaso(0); return; }
+      }
       estado.ocupados = r.ocupados;
       estado.citas = r.citas;
       if (r.agenda) estado.agenda = r.agenda;
@@ -857,7 +864,8 @@ async function confirmarReserva() {
     return true;
   } catch (e) {
     estado.paseId = null;
-    if (e.message === 'OCUPADO') { notificar('Ese horario se acaba de ocupar. Elige otro.', 'err'); estado.hora = ''; datos.sincronizar(); irAPaso(2); }
+    if (e.message === 'OCUPADO' || e.message === 'PASADO') { notificar(e.message === 'OCUPADO' ? 'Ese horario se acaba de ocupar. Elige otro.' : 'Ese horario ya pasó. Elige otro.', 'err'); estado.hora = ''; datos.sincronizar(); irAPaso(2); }
+    else if (e.message === 'LIMITE') notificar('Ya tienes 3 citas próximas con ese teléfono. Cancela una o escríbenos por WhatsApp.', 'err');
     else { console.error(e); notificar('No se pudo confirmar. Revisa tu conexión o usa WhatsApp.', 'err'); }
     return false;
   } finally {
