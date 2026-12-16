@@ -591,8 +591,8 @@ const CONFIG = {
   whatsapp: '522941399288',
   direccion: 'Barber Franks Barber Shop (Ver ubicación en Google Maps)',
   urlMaps: 'https://maps.app.goo.gl/RjzhMD5dBtWUByg9A',
-  responsable: 'Barber Franks',          // EDITA: nombre completo de Frank o del negocio
-  domicilioAviso: 'EDITA: calle, número y colonia, ciudad',   // EDITA: domicilio de la barbería
+  responsable: 'Franks',          // EDITA: nombre completo de Frank o del negocio
+  domicilioAviso: 'https://maps.app.goo.gl/i3NM2y3PwHRpQXx99',   // EDITA: domicilio de la barbería
   galeria: ['fotos/corte1.jpg', 'fotos/corte2.jpg', 'fotos/corte3.jpg'],                           // Ejemplo: ['fotos/corte1.jpg', 'fotos/corte2.jpg'] (6 u 8 fotos, con permiso del cliente)
   logos: ['logo.png'],
   fotos: ['frank.jpg'],
@@ -1399,7 +1399,12 @@ function arrancar() {
   $('link-maps-inicio').href = $('tk-link-maps').href = CONFIG.urlMaps;
   $('tk-direccion').textContent = CONFIG.direccion;
   $('priv-responsable').textContent = CONFIG.responsable;
-  $('priv-domicilio').textContent = CONFIG.domicilioAviso;
+  if (/^https?:\/\//.test(CONFIG.domicilioAviso)) {
+    const a = document.createElement('a');
+    a.href = CONFIG.domicilioAviso; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.className = 'underline text-[#d4af37]'; a.textContent = 'esta ubicación en Google Maps';
+    $('priv-domicilio').replaceChildren(a);
+  } else $('priv-domicilio').textContent = CONFIG.domicilioAviso;
   $('priv-wa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hola, quiero ejercer mis derechos sobre mis datos personales')}`;
   if (CONFIG.galeria.length) {
     $('btn-galeria').classList.remove('hidden');
